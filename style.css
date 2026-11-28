@@ -1,0 +1,869 @@
+/* =========================================
+   1. VARIABEL WARNA & DARK MODE
+   ========================================= */
+:root {
+  --pink: #f08bb0;
+  --pink-deep: #d94f80;
+  --pink-soft: #fde4ec;
+  --cream: #fff8f1;
+  --white: #fff;
+  --brown: #8a5a44;
+  --text: #5a3a2e;
+  --muted: #9a7768;
+  --card: #ffffff;
+  --bg: #fff8f1;
+  --alt: #fdeef2;
+  --shadow: 0 12px 30px -14px rgba(217, 79, 128, 0.35);
+}
+
+[data-theme="dark"] {
+  --bg: #2a1d22;
+  --alt: #33232a;
+  --card: #3c2a31;
+  --text: #fbe7ee;
+  --muted: #d6b3c0;
+  --pink-soft: #4a2f3a;
+  --cream: #2a1d22;
+  --shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.6);
+}
+
+/* =========================================
+   2. DASAR & TYPOGRAPHY
+   ========================================= */
+* {
+  transition: background-color 0.4s, color 0.4s;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Quicksand, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+h1, h2, h3 {
+  font-family: "Playfair Display", serif;
+  color: var(--text);
+}
+
+.script {
+  font-family: "Dancing Script", cursive;
+  color: var(--pink-deep);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* =========================================
+   3. NAVBAR & TOMBOL TEMA
+   ========================================= */
+.navbar {
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 18px -10px rgba(217, 79, 128, 0.4);
+  z-index: 1030;
+}
+
+.navbar-brand {
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  color: var(--pink-deep) !important;
+}
+
+.navbar-brand span {
+  font-family: "Dancing Script", cursive;
+  color: var(--brown);
+}
+
+[data-theme="dark"] .navbar-brand span {
+  color: var(--muted);
+}
+
+.nav-link {
+  color: var(--text) !important;
+  font-weight: 600;
+  position: relative;
+  margin: 0 0.2rem;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 0;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--pink);
+  transition: 0.3s;
+  transform: translateX(-50%);
+}
+
+.nav-link.active {
+  color: var(--pink-deep) !important;
+}
+
+.nav-link.active::after,
+.nav-link:hover::after {
+  width: 60%;
+}
+
+.navbar-toggler,
+.btn-theme {
+  border: 0;
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  box-shadow: none !important;
+}
+
+/* =========================================
+   4. HERO & FOTO ATAS
+   ========================================= */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 110px 0 60px;
+  background:
+    radial-gradient(circle at 80% 20%, var(--pink-soft), transparent 55%),
+    radial-gradient(circle at 10% 90%, var(--alt), transparent 50%);
+}
+
+.eyebrow {
+  color: var(--pink-deep);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 6vw, 4.4rem);
+  font-weight: 700;
+  animation: rise 1s ease both;
+}
+
+.hero-title .script {
+  font-size: 1.25em;
+}
+
+.hero-typed {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--brown);
+  min-height: 2rem;
+}
+
+[data-theme="dark"] .hero-typed {
+  color: var(--muted);
+}
+
+#typed {
+  color: var(--pink-deep);
+}
+
+.caret {
+  animation: blink 1s infinite;
+  color: var(--pink);
+}
+
+.lead-text {
+  font-size: 1.1rem;
+  max-width: 560px;
+  color: var(--muted);
+  animation: rise 1s 0.3s ease both;
+}
+
+.btn-pink {
+  background: linear-gradient(135deg, var(--pink), var(--pink-deep));
+  color: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.6rem;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+.btn-pink:hover {
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-outline-pink {
+  border: 2px solid var(--pink);
+  color: var(--pink-deep);
+  border-radius: 999px;
+  padding: 0.7rem 1.5rem;
+  font-weight: 700;
+}
+
+.btn-outline-pink:hover {
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+}
+
+.btn-link-pink {
+  color: var(--pink-deep);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 0.75rem;
+}
+
+.doll-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.doll {
+  background: var(--card);
+  border: 0;
+  border-radius: 50%;
+  padding: 12px;
+  box-shadow: var(--shadow);
+  animation: bob 4s ease-in-out infinite;
+  cursor: pointer;
+}
+
+.doll.wiggle {
+  animation: wiggle 0.6s ease;
+}
+
+.hero-photo {
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  display: block;
+}
+
+.doll-hint {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+#dollSay {
+  display: block;
+  color: var(--pink-deep);
+  min-height: 1.5rem;
+}
+
+.deco {
+  position: absolute;
+  color: var(--pink);
+  font-size: 1.8rem;
+  animation: twinkle 3s infinite;
+}
+
+.d1 { top: 0; left: -10px; }
+.d2 { top: 30%; right: -20px; animation-delay: 1s; }
+.d3 { bottom: 25%; left: -25px; animation-delay: 2s; }
+
+/* =========================================
+   5. SECTION UMUM & ABOUT
+   ========================================= */
+.section {
+  padding: 100px 0;
+}
+
+.section.alt {
+  background: var(--alt);
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.section-head .bow {
+  font-size: 2rem;
+  display: block;
+}
+
+.section-head h2 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 700;
+}
+
+.section-head p {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.photo-stack {
+  position: relative;
+}
+
+.photo-frame {
+  position: relative;
+  border-radius: 200px 200px 24px 24px;
+  overflow: hidden;
+  border: 8px solid var(--card);
+  box-shadow: var(--shadow);
+  background: var(--pink-soft);
+  aspect-ratio: 5 / 6;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-tag {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--card);
+  color: var(--pink-deep);
+  padding: 0.4rem 1.2rem;
+  border-radius: 999px;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.4rem;
+}
+
+.edu-card,
+.soft-card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--pink-soft);
+}
+
+.edu-card h3 {
+  color: var(--pink-deep);
+  font-family: Quicksand;
+}
+
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 2px dashed var(--pink);
+  padding-left: 1.2rem;
+}
+
+.timeline li {
+  margin-bottom: 0.8rem;
+  position: relative;
+}
+
+.timeline li::before {
+  content: "♡";
+  position: absolute;
+  left: -1.75rem;
+  color: var(--pink-deep);
+  background: var(--card);
+}
+
+.timeline span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.about-text p {
+  line-height: 1.85;
+}
+
+.big {
+  font-size: 2.6rem;
+}
+
+blockquote {
+  border-left: 4px solid var(--pink);
+  background: var(--pink-soft);
+  padding: 1rem 1.2rem;
+  border-radius: 0 16px 16px 0;
+  font-style: italic;
+  font-family: "Playfair Display", serif;
+}
+
+.welcome {
+  font-weight: 700;
+  color: var(--pink-deep);
+}
+
+/* =========================================
+   6. SKILLS, PROJECTS & ORGANIZATIONS
+   ========================================= */
+.soft-card h3 {
+  font-size: 1.5rem;
+}
+
+.soft-card h3 i {
+  color: var(--pink-deep);
+}
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.8rem;
+  margin: 1.2rem 0;
+}
+
+.skill-grid.one {
+  grid-template-columns: 1fr;
+}
+
+.skill {
+  background: var(--pink-soft);
+  border-radius: 16px;
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  transition: transform 0.3s;
+}
+
+.skill:hover {
+  transform: translateY(-3px) rotate(-1deg);
+}
+
+.skill i {
+  color: var(--pink-deep);
+  font-size: 1.2rem;
+}
+
+.explore {
+  font-style: normal;
+  display: inline-block;
+  margin-left: 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--pink-deep);
+  background: var(--card);
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
+
+.note {
+  border: 2px dashed var(--pink);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.note i {
+  color: var(--pink-deep);
+}
+
+.project {
+  background: var(--card);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  height: 100%;
+  transition: transform 0.35s;
+}
+
+.project:hover {
+  transform: translateY(-6px);
+}
+
+.project h3 {
+  font-size: 1.3rem;
+}
+
+.project p {
+  color: var(--muted);
+}
+
+.proj-ic {
+  color: var(--pink-deep);
+  font-size: 1.6rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.tags span {
+  background: var(--pink-soft);
+  color: var(--pink-deep);
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.org-card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  gap: 1.25rem;
+  height: 100%;
+}
+
+.org-logo {
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #fff;
+  border: 3px solid var(--pink-soft);
+}
+
+.org-card h3 {
+  font-size: 1.35rem;
+}
+
+.org-meta {
+  color: var(--pink-deep);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.docs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+  gap: 0.5rem;
+}
+
+.doc {
+  border: 0;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--pink-soft);
+  text-align: left;
+  color: var(--text);
+}
+
+.doc img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.doc:hover img {
+  transform: scale(1.08);
+}
+
+.doc span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.35rem 0.5rem;
+}
+
+/* =========================================
+   7. CROCHET GALLERY, HOBBIES & CONTACT
+   ========================================= */
+.crochet-item {
+  border: 0;
+  padding: 0;
+  width: 100%;
+  background: var(--card);
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  text-align: left;
+  color: var(--text);
+}
+
+.crochet-art {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--pink-soft);
+}
+
+.crochet-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.crochet-item:hover .crochet-art img {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+.crochet-item .cap {
+  padding: 1rem 1.2rem;
+}
+
+.crochet-item h3 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.crochet-item small {
+  color: var(--muted);
+}
+
+.hobby {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  height: 100%;
+  transition: transform 0.35s;
+}
+
+.hobby:hover {
+  transform: translateY(-6px);
+}
+
+.hobby i {
+  font-size: 2.4rem;
+  color: var(--pink-deep);
+  background: var(--pink-soft);
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.hobby h3 {
+  font-size: 1.2rem;
+}
+
+.hobby p {
+  color: var(--muted);
+  margin: 0;
+}
+
+.contact-chip {
+  background: var(--card);
+  color: var(--pink-deep);
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+
+.contact-chip:hover {
+  color: var(--pink-deep);
+}
+
+.form-label {
+  font-weight: 700;
+}
+
+.form-control {
+  border-radius: 14px;
+  border: 2px solid var(--pink-soft);
+  background: var(--bg);
+  color: var(--text);
+  padding: 0.75rem 1rem;
+}
+
+.form-control:focus {
+  border-color: var(--pink);
+  box-shadow: 0 0 0 4px var(--pink-soft);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.form-control::placeholder {
+  color: var(--muted);
+  opacity: 0.7;
+}
+
+.form-error {
+  color: var(--pink-deep);
+  font-weight: 600;
+  min-height: 1.2rem;
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem;
+  background: var(--alt);
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* =========================================
+   8. EFEK, LIGHTBOX & RESPONSIVE
+   ========================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: none;
+}
+
+.floaties {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floaty {
+  position: absolute;
+  bottom: -40px;
+  color: var(--pink);
+  opacity: 0.5;
+  animation: floatUp linear forwards;
+}
+
+.burst {
+  position: fixed;
+  pointer-events: none;
+  z-index: 2000;
+  color: var(--pink-deep);
+  font-size: 1.3rem;
+  animation: burst 0.9s ease-out forwards;
+}
+
+nav,
+header,
+section,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(42, 29, 34, 0.85);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.lightbox[hidden] {
+  display: none;
+}
+
+.lightbox figure {
+  margin: 0;
+  text-align: center;
+  animation: rise 0.35s ease;
+}
+
+.lb-img {
+  max-width: min(85vw, 900px);
+  max-height: 78vh;
+  border-radius: 20px;
+  object-fit: contain;
+  background: #fff;
+}
+
+.lightbox figcaption {
+  color: #fff;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.lb-close,
+.lb-nav {
+  position: absolute;
+  background: #fff;
+  color: var(--pink-deep);
+  border: 0;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 1.8rem;
+  line-height: 1;
+}
+
+.lb-close { top: 20px; right: 20px; }
+.lb-nav.prev { left: 20px; }
+.lb-nav.next { right: 20px; }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes bob {
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes wiggle {
+  25% { transform: rotate(-8deg) scale(1.05); }
+  75% { transform: rotate(8deg) scale(1.05); }
+}
+
+@keyframes twinkle {
+  50% { opacity: 0.3; transform: scale(0.7); }
+}
+
+@keyframes floatUp {
+  to { transform: translateY(-110vh) rotate(40deg); opacity: 0; }
+}
+
+@keyframes burst {
+  to { transform: translate(var(--x), var(--y)) scale(0.4); opacity: 0; }
+}
+
+@media (max-width: 991px) {
+  .navbar-collapse {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 1rem;
+    margin-top: 0.8rem;
+    box-shadow: var(--shadow);
+  }
+
+  .section {
+    padding: 70px 0;
+  }
+
+  .org-card {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .hero-photo {
+    width: 190px;
+    height: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
