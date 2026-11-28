@@ -1,4 +1,4 @@
-const WHATSAPP_NUMBER = "0881023945781";
+const WHATSAPP_NUMBER = "083843498071";
 const root = document.documentElement;
 const themeBtn = document.getElementById("themeToggle");
 
